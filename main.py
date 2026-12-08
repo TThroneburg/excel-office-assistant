@@ -29,7 +29,11 @@ orders = [
 # 3. Process orders
 
 for order in orders:
-    sheet.append(order)
+    if order[0] not in seen_orders:
+        sheet.append(order)
+        seen_orders.append(order[0])
+    else:
+        print(f"Duplicate order detected: {order[0]}")
 
 for row in range(2, sheet.max_row + 1):
     sheet [f"F{row}"] = f"=D{row}*E{row}"
