@@ -12,11 +12,16 @@ A Python-based Excel automation project designed to simplify inventory managemen
 
 ## Current Features
 
--Creates Excel workbooks automatically.
--Organizes inventory and order information.
--Calculates total inventory value using Excel formulas.
--Applies currency formatting.
--Saves generated Excel Workbooks.
+- Creates Excel workbooks automatically.
+- Organizes inventory and order information.
+- Calculates total inventory value using Excel formulas.
+- Applies currency formatting.
+- Detects duplicate order IDs.
+- Validates inventory quantities and unit costs.
+- Converts numeric text into integer quantities.
+- Handles invalid input using try/except error handling.
+- Uses Python type hints to improve code clarity.
+- Saves generated Excel workbooks.
 
 ## Planned Improvements
 
