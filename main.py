@@ -1,5 +1,6 @@
 # 1. Import libraries
 import openpyxl
+from typing import Union, Tuple 
 
 
 #2. Lists and Data
@@ -16,24 +17,47 @@ sheet["D1"] = "Quantity"
 sheet["E1"] = "Unit Cost"
 sheet["F1"] = "Total Value"
 
-orders = [
+orders: list[Order] = [
     (1001, "Paper", "Office A", 25, 25.00),
     (1002, "Toner", "Office B", 8, 85.00),
-    (1001, "Paper", "Office A", 25, 25.00)
 ]
 
-
-
+OrderQuantity = Union[int, str]
+Order = Tuple[int, str, str, OrderQuantity, float]
 
 
 # 3. Process orders
 
 for order in orders:
+    try:
+        quantity = int(order[3])
+    except ValueError:
+        print(f"Invalid quantity for order: {order[0]}")
+        continue
+    
+    clean_order = [
+        order[0],
+        order[1],
+        order[2],
+        quantity,
+        order[4]
+    ]
+        
+    if quantity < 0:
+        print(f"Invalid quantity for order: {order[0]}")
+        continue
+    
+    if order[4] < 0:
+        print(f"Invalid unit cost for order: {order[0]}")
+        continue
+    
     if order[0] not in seen_orders:
-        sheet.append(order)
+        sheet.append(clean_order)
         seen_orders.append(order[0])
+    
     else:
         print(f"Duplicate order detected: {order[0]}")
+        
 
 for row in range(2, sheet.max_row + 1):
     sheet [f"F{row}"] = f"=D{row}*E{row}"
