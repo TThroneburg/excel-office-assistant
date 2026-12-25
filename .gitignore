@@ -1,3 +1,21 @@
-*.xlsx
-_pycahe_/
-working_copy.py
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated reports
+output/
+
+# Temporary Excel files
+~$*.xlsx
+
+# IDE settings
+.vscode/
+.idea/
+
+# Windows system files
+Thumbs.db
+desktop.ini
